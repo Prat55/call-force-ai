@@ -400,8 +400,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                         form.setData('direction', value as 'inbound' | 'outbound')
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="inbound">Inbound</SelectItem>
@@ -419,8 +419,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                         form.setData('call_type', value as 'sip' | 'web')
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="sip">SIP</SelectItem>
@@ -438,8 +438,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                     value={form.data.voice}
                                     onValueChange={(value) => form.setData('voice', value)}
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {AVAILABLE_VOICES.map((voice) => (
@@ -464,8 +464,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                         form.setData('status', value as 'active' | 'inactive')
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="active">Active</SelectItem>
@@ -669,8 +669,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                         setFilterState({ ...filterState, sort: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="created_at">Created At</SelectItem>
@@ -687,8 +687,8 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                         setFilterState({ ...filterState, direction_order: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="desc">Descending</SelectItem>

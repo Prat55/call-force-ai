@@ -639,7 +639,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                                     })
                                 }
                             >
-                                <SelectTrigger>
+                                <SelectTrigger className="w-full">
                                     <SelectValue placeholder="All statuses" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -754,8 +754,8 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                                         setFilterState({ ...filterState, sort: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="created_at">Created At</SelectItem>
@@ -773,8 +773,8 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                                         setFilterState({ ...filterState, direction: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Created At" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="desc">Descending</SelectItem>

@@ -505,8 +505,8 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
                                     })
                                 }
                             >
-                                <SelectTrigger>
-                                    <SelectValue />
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="All statuses" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">All statuses</SelectItem>
@@ -525,8 +525,8 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
                                         setFilterState({ ...filterState, sort: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Price" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="price_cents">Price</SelectItem>
@@ -544,8 +544,8 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
                                         setFilterState({ ...filterState, direction: value })
                                     }
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue />
+                                    <SelectTrigger className="w-full">
+                                        <SelectValue placeholder="Ascending" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="asc">Ascending</SelectItem>

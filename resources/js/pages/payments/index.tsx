@@ -459,8 +459,8 @@ export default function PaymentsIndex({
                                     })
                                 }
                             >
-                                <SelectTrigger>
-                                    <SelectValue />
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="All organizations" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">All organizations</SelectItem>
@@ -484,8 +484,8 @@ export default function PaymentsIndex({
                                     })
                                 }
                             >
-                                <SelectTrigger>
-                                    <SelectValue />
+                                <SelectTrigger className="w-full">
+                                    <SelectValue placeholder="All organizations" />
                                 </SelectTrigger>
                                 <SelectContent>
                                     <SelectItem value="all">All statuses</SelectItem>
