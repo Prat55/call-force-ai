@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { Download, Eye, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { Download, Eye, Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import InputError from '@/components/input-error';
 import { Pagination } from '@/components/pagination';
@@ -68,6 +68,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
 
     const [selectedIds, setSelectedIds] = useState<number[]>([]);
     const [drawerOpen, setDrawerOpen] = useState(false);
+    const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
     const [editingOrg, setEditingOrg] = useState<Organization | null>(null);
 
     const [filterState, setFilterState] = useState<Filters>({
@@ -199,6 +200,15 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
         return qs ? `${exportOrganizations().url}?${qs}` : exportOrganizations().url;
     };
 
+    const activeFilterCount = [
+        filterState.status,
+        filterState.date_from,
+        filterState.date_to,
+        filterState.sms_enabled,
+        filterState.call_transfer_enabled,
+        filterState.caller_memory_enabled,
+    ].filter((v) => v !== undefined && v !== '').length;
+
     const allSelected =
         organizations.data.length > 0 &&
         selectedIds.length === organizations.data.length;
@@ -236,9 +246,9 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                     </div>
                 </div>
 
-                {/* Filter Bar */}
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-4">
-                    <div className="relative min-w-[220px] flex-1">
+                {/* Search & Filter Trigger Bar */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="relative w-full max-w-sm">
                         <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
                         <Input
                             placeholder="Search name, slug, or email..."
@@ -250,67 +260,26 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                         />
                     </div>
 
-                    <Select
-                        value={filterState.status || 'all'}
-                        onValueChange={(value) =>
-                            applyFilters({
-                                ...filterState,
-                                status: value === 'all' ? '' : value,
-                            })
-                        }
-                    >
-                        <SelectTrigger className="w-[150px]">
-                            <SelectValue placeholder="All statuses" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="all">All statuses</SelectItem>
-                            <SelectItem value="active">Active</SelectItem>
-                            <SelectItem value="inactive">Inactive</SelectItem>
-                        </SelectContent>
-                    </Select>
-
-                    <Input
-                        type="date"
-                        aria-label="Created from"
-                        className="w-[150px]"
-                        value={filterState.date_from ?? ''}
-                        onChange={(e) =>
-                            applyFilters({ ...filterState, date_from: e.target.value })
-                        }
-                    />
-
-                    <Input
-                        type="date"
-                        aria-label="Created to"
-                        className="w-[150px]"
-                        value={filterState.date_to ?? ''}
-                        onChange={(e) =>
-                            applyFilters({ ...filterState, date_to: e.target.value })
-                        }
-                    />
-
-                    <Select
-                        value={filterState.sms_enabled || 'all'}
-                        onValueChange={(value) =>
-                            applyFilters({
-                                ...filterState,
-                                sms_enabled: value === 'all' ? '' : value,
-                            })
-                        }
-                    >
-                        <SelectTrigger className="w-[130px]">
-                            <SelectValue placeholder="SMS" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="all">SMS: Any</SelectItem>
-                            <SelectItem value="true">SMS: On</SelectItem>
-                            <SelectItem value="false">SMS: Off</SelectItem>
-                        </SelectContent>
-                    </Select>
-
-                    <Button variant="ghost" size="sm" onClick={resetFilters}>
-                        Reset
-                    </Button>
+                    <div className="flex items-center gap-2">
+                        {(activeFilterCount > 0 || (filterState.search ?? '') !== '') && (
+                            <Button variant="ghost" size="sm" onClick={resetFilters}>
+                                <X className="mr-1.5 size-4" />
+                                Reset
+                            </Button>
+                        )}
+                        <Button
+                            variant="outline"
+                            onClick={() => setFilterDrawerOpen(true)}
+                        >
+                            <SlidersHorizontal className="mr-2 size-4" />
+                            Filters
+                            {activeFilterCount > 0 && (
+                                <Badge variant="secondary" className="ml-2 px-1.5 py-0 text-xs">
+                                    {activeFilterCount}
+                                </Badge>
+                            )}
+                        </Button>
+                    </div>
                 </div>
 
                 {/* Bulk Action Bar */}
@@ -645,6 +614,198 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                             </Button>
                         </SheetFooter>
                     </form>
+                </SheetContent>
+            </Sheet>
+
+            {/* Filter Drawer */}
+            <Sheet open={filterDrawerOpen} onOpenChange={setFilterDrawerOpen}>
+                <SheetContent className="overflow-y-auto sm:max-w-sm">
+                    <SheetHeader>
+                        <SheetTitle>Filter Organizations</SheetTitle>
+                        <SheetDescription>
+                            Narrow down organizations by status, date range, feature flags, and sort order.
+                        </SheetDescription>
+                    </SheetHeader>
+
+                    <div className="mt-6 space-y-4 px-4">
+                        <div className="space-y-1.5">
+                            <Label>Status</Label>
+                            <Select
+                                value={filterState.status || 'all'}
+                                onValueChange={(value) =>
+                                    setFilterState({
+                                        ...filterState,
+                                        status: value === 'all' ? '' : value,
+                                    })
+                                }
+                            >
+                                <SelectTrigger>
+                                    <SelectValue placeholder="All statuses" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">All statuses</SelectItem>
+                                    <SelectItem value="active">Active</SelectItem>
+                                    <SelectItem value="inactive">Inactive</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                            <div className="space-y-1.5">
+                                <Label>Created From</Label>
+                                <Input
+                                    type="date"
+                                    value={filterState.date_from ?? ''}
+                                    onChange={(e) =>
+                                        setFilterState({
+                                            ...filterState,
+                                            date_from: e.target.value,
+                                        })
+                                    }
+                                />
+                            </div>
+                            <div className="space-y-1.5">
+                                <Label>Created To</Label>
+                                <Input
+                                    type="date"
+                                    value={filterState.date_to ?? ''}
+                                    onChange={(e) =>
+                                        setFilterState({
+                                            ...filterState,
+                                            date_to: e.target.value,
+                                        })
+                                    }
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label>SMS Enabled</Label>
+                            <Select
+                                value={filterState.sms_enabled || 'all'}
+                                onValueChange={(value) =>
+                                    setFilterState({
+                                        ...filterState,
+                                        sms_enabled: value === 'all' ? '' : value,
+                                    })
+                                }
+                            >
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">Any</SelectItem>
+                                    <SelectItem value="true">Enabled</SelectItem>
+                                    <SelectItem value="false">Disabled</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label>Call Transfer Enabled</Label>
+                            <Select
+                                value={filterState.call_transfer_enabled || 'all'}
+                                onValueChange={(value) =>
+                                    setFilterState({
+                                        ...filterState,
+                                        call_transfer_enabled: value === 'all' ? '' : value,
+                                    })
+                                }
+                            >
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">Any</SelectItem>
+                                    <SelectItem value="true">Enabled</SelectItem>
+                                    <SelectItem value="false">Disabled</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div className="space-y-1.5">
+                            <Label>Caller Memory Enabled</Label>
+                            <Select
+                                value={filterState.caller_memory_enabled || 'all'}
+                                onValueChange={(value) =>
+                                    setFilterState({
+                                        ...filterState,
+                                        caller_memory_enabled: value === 'all' ? '' : value,
+                                    })
+                                }
+                            >
+                                <SelectTrigger>
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">Any</SelectItem>
+                                    <SelectItem value="true">Enabled</SelectItem>
+                                    <SelectItem value="false">Disabled</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-3">
+                            <div className="space-y-1.5">
+                                <Label>Sort By</Label>
+                                <Select
+                                    value={filterState.sort || 'created_at'}
+                                    onValueChange={(value) =>
+                                        setFilterState({ ...filterState, sort: value })
+                                    }
+                                >
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="created_at">Created At</SelectItem>
+                                        <SelectItem value="name">Name</SelectItem>
+                                        <SelectItem value="status">Status</SelectItem>
+                                        <SelectItem value="concurrency_limit">Concurrency</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            <div className="space-y-1.5">
+                                <Label>Direction</Label>
+                                <Select
+                                    value={filterState.direction || 'desc'}
+                                    onValueChange={(value) =>
+                                        setFilterState({ ...filterState, direction: value })
+                                    }
+                                >
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="desc">Descending</SelectItem>
+                                        <SelectItem value="asc">Ascending</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <SheetFooter className="mt-6 px-4">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => {
+                                resetFilters();
+                                setFilterDrawerOpen(false);
+                            }}
+                        >
+                            Reset
+                        </Button>
+                        <Button
+                            type="button"
+                            onClick={() => {
+                                applyFilters(filterState);
+                                setFilterDrawerOpen(false);
+                            }}
+                        >
+                            Apply Filters
+                        </Button>
+                    </SheetFooter>
                 </SheetContent>
             </Sheet>
         </>
