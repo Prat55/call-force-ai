@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             RoleAndPermissionSeeder::class,
             PackageSeeder::class,
             DemoOrgAndAgentSeeder::class,
+            DemoCallTransactionSeeder::class,
+            DemoCampaignAndGatewaySeeder::class,
         ]);
     }
 }
