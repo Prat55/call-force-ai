@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { Download, SlidersHorizontal, X } from 'lucide-react';
 import { useState } from 'react';
+import { DateRangePicker } from '@/components/date-range-picker';
 import { OrganizationCombobox } from '@/components/organization-combobox';
 import { Pagination } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
@@ -434,33 +435,19 @@ export default function FinanceIndex({
                             </div>
                         )}
 
-                        <div className="grid grid-cols-2 gap-3">
-                            <div className="space-y-1.5">
-                                <Label>Date From</Label>
-                                <Input
-                                    type="date"
-                                    value={filterState.date_from ?? ''}
-                                    onChange={(e) =>
-                                        setFilterState({
-                                            ...filterState,
-                                            date_from: e.target.value,
-                                        })
-                                    }
-                                />
-                            </div>
-                            <div className="space-y-1.5">
-                                <Label>Date To</Label>
-                                <Input
-                                    type="date"
-                                    value={filterState.date_to ?? ''}
-                                    onChange={(e) =>
-                                        setFilterState({
-                                            ...filterState,
-                                            date_to: e.target.value,
-                                        })
-                                    }
-                                />
-                            </div>
+                        <div className="space-y-1.5">
+                            <Label>Date Range</Label>
+                            <DateRangePicker
+                                from={filterState.date_from}
+                                to={filterState.date_to}
+                                onChange={({ from, to }) =>
+                                    setFilterState({
+                                        ...filterState,
+                                        date_from: from,
+                                        date_to: to,
+                                    })
+                                }
+                            />
                         </div>
 
                         <div className="space-y-1.5">
