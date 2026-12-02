@@ -1,5 +1,13 @@
 import { Link } from '@inertiajs/react';
-import { Bot, Building2, CreditCard, DollarSign, LayoutGrid, Package } from 'lucide-react';
+import {
+    Bot,
+    Building2,
+    CreditCard,
+    DollarSign,
+    LayoutGrid,
+    Package,
+    PhoneOutgoing,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import {
@@ -13,6 +21,7 @@ import {
 import { usePermission } from '@/hooks/use-permission';
 import { dashboard } from '@/routes';
 import { index as agentsIndex } from '@/routes/agents';
+import { index as campaignsIndex } from '@/routes/campaigns';
 import { index as financeIndex } from '@/routes/finance';
 import { index as organizationsIndex } from '@/routes/organizations';
 import { index as packagesIndex } from '@/routes/packages';
@@ -74,6 +83,15 @@ export function AppSidebar() {
                       title: 'Finance',
                       href: financeIndex(),
                       icon: DollarSign,
+                  },
+              ]
+            : []),
+        ...(can('campaigns.view')
+            ? [
+                  {
+                      title: 'Campaigns',
+                      href: campaignsIndex(),
+                      icon: PhoneOutgoing,
                   },
               ]
             : []),

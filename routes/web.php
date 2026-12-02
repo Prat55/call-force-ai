@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AgentController;
+use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\OrganizationController;
@@ -99,6 +100,39 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/export', [FinanceController::class, 'export'])
             ->middleware('can:finance.export')
             ->name('export');
+    });
+
+    Route::prefix('campaigns')->name('campaigns.')->group(function () {
+        Route::get('/', [CampaignController::class, 'index'])
+            ->middleware('can:campaigns.view')
+            ->name('index');
+        Route::post('/', [CampaignController::class, 'store'])
+            ->middleware('can:campaigns.manage')
+            ->name('store');
+        Route::post('/preview', [CampaignController::class, 'preview'])
+            ->middleware('can:campaigns.manage')
+            ->name('preview');
+        Route::get('/{campaign}', [CampaignController::class, 'show'])
+            ->middleware('can:campaigns.view')
+            ->name('show');
+        Route::get('/{campaign}/status', [CampaignController::class, 'status'])
+            ->middleware('can:campaigns.view')
+            ->name('status');
+        Route::get('/{campaign}/export', [CampaignController::class, 'export'])
+            ->middleware('can:campaigns.view')
+            ->name('export');
+        Route::post('/{campaign}/start', [CampaignController::class, 'start'])
+            ->middleware('can:campaigns.manage')
+            ->name('start');
+        Route::post('/{campaign}/pause', [CampaignController::class, 'pause'])
+            ->middleware('can:campaigns.manage')
+            ->name('pause');
+        Route::post('/{campaign}/resume', [CampaignController::class, 'resume'])
+            ->middleware('can:campaigns.manage')
+            ->name('resume');
+        Route::post('/{campaign}/stop', [CampaignController::class, 'stop'])
+            ->middleware('can:campaigns.manage')
+            ->name('stop');
     });
 });
 

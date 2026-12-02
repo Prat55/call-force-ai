@@ -124,3 +124,48 @@ export type OrgFinanceTotal = {
     profit_cents: number;
     margin_percent: number;
 };
+
+export type CampaignStatus =
+    | 'draft'
+    | 'queued'
+    | 'running'
+    | 'paused'
+    | 'stopped'
+    | 'completed';
+
+export type ContactStatus =
+    | 'pending'
+    | 'dialing'
+    | 'in_progress'
+    | 'ended'
+    | 'declined'
+    | 'unanswered'
+    | 'failed'
+    | 'cancelled';
+
+export type Campaign = {
+    id: number;
+    organization_id: number;
+    organization_name?: string;
+    agent_id: number;
+    agent_name?: string;
+    from_number: string;
+    name: string;
+    status: CampaignStatus;
+    total_contacts: number;
+    started_at: string | null;
+    finished_at: string | null;
+    created_at: string | null;
+};
+
+export type CampaignContact = {
+    id: number;
+    phone_e164: string;
+    name: string | null;
+    context: string | null;
+    custom_fields: Record<string, unknown> | null;
+    status: ContactStatus;
+    attempts: number;
+    duration_seconds: number;
+    last_attempt_at: string | null;
+};
