@@ -1,0 +1,52 @@
+export type PaginationLink = {
+    url: string | null;
+    label: string;
+    active: boolean;
+};
+
+export type PaginationMeta = {
+    current_page: number;
+    from: number | null;
+    last_page: number;
+    links?: PaginationLink[];
+    path: string;
+    per_page: number;
+    to: number | null;
+    total: number;
+};
+
+export type PaginatedResponse<T> = {
+    data: T[];
+    links: {
+        first: string | null;
+        last: string | null;
+        prev: string | null;
+        next: string | null;
+    };
+    meta: PaginationMeta;
+};
+
+export type Organization = {
+    id: number;
+    name: string;
+    slug: string;
+    email: string;
+    status: 'active' | 'inactive';
+    sms_enabled: boolean;
+    call_transfer_enabled: boolean;
+    caller_memory_enabled: boolean;
+    concurrency_limit: number;
+    wallet_balance_credits?: number;
+    created_at: string | null;
+    updated_at: string | null;
+};
+
+export type WalletTransaction = {
+    id: number;
+    type: 'purchase' | 'call_debit' | 'adjustment';
+    credits: number;
+    balance_after: number;
+    reference_type: string;
+    reference_id: number;
+    created_at: string | null;
+};
