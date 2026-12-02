@@ -158,13 +158,13 @@ export default function Dashboard({ stats, monthly_series }: Props) {
                     </CardHeader>
                     <CardContent>
                         {monthly_series.length === 0 ? (
-                            <div className="flex h-[320px] items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
+                            <div className="flex h-80 items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
                                 No call transaction data recorded yet.
                             </div>
                         ) : (
                             <ChartContainer
                                 config={chartConfig}
-                                className="h-[320px] w-full"
+                                className="h-80 w-full"
                             >
                                 <BarChart accessibilityLayer data={monthly_series}>
                                     <CartesianGrid vertical={false} />
