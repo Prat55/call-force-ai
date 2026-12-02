@@ -164,7 +164,7 @@ export default function Dashboard({ stats, monthly_series }: Props) {
                         ) : (
                             <ChartContainer
                                 config={chartConfig}
-                                className="h-80 w-full"
+                                className="aspect-auto h-80 w-full"
                             >
                                 <BarChart accessibilityLayer data={monthly_series}>
                                     <CartesianGrid vertical={false} />

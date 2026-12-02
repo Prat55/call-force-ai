@@ -10,6 +10,16 @@ export default defineConfig({
     resolve: {
         dedupe: ['react', 'react-dom'],
     },
+    optimizeDeps: {
+        include: [
+            'recharts',
+            'react-day-picker',
+            'date-fns',
+            '@radix-ui/react-popover',
+            '@radix-ui/react-tooltip',
+            'sonner',
+        ],
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
