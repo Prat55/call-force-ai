@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AgentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PackageController;
@@ -15,7 +16,7 @@ Route::inertia('/', 'welcome')->name('home');
 Route::post('webhooks/stripe', StripeWebhookController::class)->name('webhooks.stripe');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')
+    Route::get('dashboard', DashboardController::class)
         ->middleware('can:dashboard.view')
         ->name('dashboard');
 
