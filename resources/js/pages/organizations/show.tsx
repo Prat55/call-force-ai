@@ -1,12 +1,10 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, setLayoutProps } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { Pagination } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import AppLayout from '@/layouts/app-layout';
 import { index as organizationsIndex, show as showOrganization } from '@/routes/organizations';
-import type { BreadcrumbItem } from '@/types';
 import type { Organization, PaginatedResponse, WalletTransaction } from '@/types/models';
 
 type Props = {
@@ -15,19 +13,21 @@ type Props = {
 };
 
 export default function OrganizationShow({ organization, transactions }: Props) {
-    const breadcrumbs: BreadcrumbItem[] = [
-        {
-            title: 'Organizations',
-            href: organizationsIndex().url,
-        },
-        {
-            title: organization.name,
-            href: showOrganization(organization.id).url,
-        },
-    ];
+    setLayoutProps({
+        breadcrumbs: [
+            {
+                title: 'Organizations',
+                href: organizationsIndex().url,
+            },
+            {
+                title: organization.name,
+                href: showOrganization(organization.id).url,
+            },
+        ],
+    });
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <>
             <Head title={organization.name} />
 
             <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
@@ -181,6 +181,6 @@ export default function OrganizationShow({ organization, transactions }: Props) 
                     </CardContent>
                 </Card>
             </div>
-        </AppLayout>
+        </>
     );
 }

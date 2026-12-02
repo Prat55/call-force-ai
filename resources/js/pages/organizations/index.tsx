@@ -24,7 +24,6 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import { usePermission } from '@/hooks/use-permission';
-import AppLayout from '@/layouts/app-layout';
 import {
     bulk as bulkOrganizations,
     destroy as destroyOrganization,
@@ -205,7 +204,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
         selectedIds.length === organizations.data.length;
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <>
             <Head title="Organizations" />
 
             <div className="flex flex-1 flex-col gap-4 p-4 md:p-6">
@@ -238,8 +237,8 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                 </div>
 
                 {/* Filter Bar */}
-                <div className="grid gap-3 rounded-lg border bg-card p-4 md:grid-cols-6">
-                    <div className="relative md:col-span-2">
+                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-4">
+                    <div className="relative min-w-[220px] flex-1">
                         <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
                         <Input
                             placeholder="Search name, slug, or email..."
@@ -260,7 +259,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                             })
                         }
                     >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-[150px]">
                             <SelectValue placeholder="All statuses" />
                         </SelectTrigger>
                         <SelectContent>
@@ -273,6 +272,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                     <Input
                         type="date"
                         aria-label="Created from"
+                        className="w-[150px]"
                         value={filterState.date_from ?? ''}
                         onChange={(e) =>
                             applyFilters({ ...filterState, date_from: e.target.value })
@@ -282,36 +282,35 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                     <Input
                         type="date"
                         aria-label="Created to"
+                        className="w-[150px]"
                         value={filterState.date_to ?? ''}
                         onChange={(e) =>
                             applyFilters({ ...filterState, date_to: e.target.value })
                         }
                     />
 
-                    <div className="flex items-center gap-2">
-                        <Select
-                            value={filterState.sms_enabled || 'all'}
-                            onValueChange={(value) =>
-                                applyFilters({
-                                    ...filterState,
-                                    sms_enabled: value === 'all' ? '' : value,
-                                })
-                            }
-                        >
-                            <SelectTrigger>
-                                <SelectValue placeholder="SMS" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="all">SMS: Any</SelectItem>
-                                <SelectItem value="true">SMS: On</SelectItem>
-                                <SelectItem value="false">SMS: Off</SelectItem>
-                            </SelectContent>
-                        </Select>
+                    <Select
+                        value={filterState.sms_enabled || 'all'}
+                        onValueChange={(value) =>
+                            applyFilters({
+                                ...filterState,
+                                sms_enabled: value === 'all' ? '' : value,
+                            })
+                        }
+                    >
+                        <SelectTrigger className="w-[130px]">
+                            <SelectValue placeholder="SMS" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">SMS: Any</SelectItem>
+                            <SelectItem value="true">SMS: On</SelectItem>
+                            <SelectItem value="false">SMS: Off</SelectItem>
+                        </SelectContent>
+                    </Select>
 
-                        <Button variant="ghost" size="sm" onClick={resetFilters}>
-                            Reset
-                        </Button>
-                    </div>
+                    <Button variant="ghost" size="sm" onClick={resetFilters}>
+                        Reset
+                    </Button>
                 </div>
 
                 {/* Bulk Action Bar */}
@@ -648,6 +647,10 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                     </form>
                 </SheetContent>
             </Sheet>
-        </AppLayout>
+        </>
     );
 }
+
+OrganizationsIndex.layout = {
+    breadcrumbs,
+};
