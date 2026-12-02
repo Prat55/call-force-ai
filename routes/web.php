@@ -5,9 +5,13 @@ declare(strict_types=1);
 use App\Http\Controllers\AgentController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PackageController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\StripeWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
+
+Route::post('webhooks/stripe', StripeWebhookController::class)->name('webhooks.stripe');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')
@@ -66,6 +70,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/{package}', [PackageController::class, 'destroy'])
             ->middleware('can:packages.manage')
             ->name('destroy');
+    });
+
+    Route::prefix('payments')->name('payments.')->group(function () {
+        Route::get('/', [PaymentController::class, 'index'])
+            ->middleware('can:payments.view')
+            ->name('index');
+        Route::post('/checkout', [PaymentController::class, 'checkout'])
+            ->middleware('can:gateway.manage')
+            ->name('checkout');
+        Route::get('/success', [PaymentController::class, 'success'])
+            ->middleware('can:payments.view')
+            ->name('success');
+        Route::get('/cancel', [PaymentController::class, 'cancel'])
+            ->middleware('can:payments.view')
+            ->name('cancel');
+        Route::put('/gateway', [PaymentController::class, 'updateGateway'])
+            ->middleware('can:gateway.manage')
+            ->name('gateway.update');
     });
 });
 
