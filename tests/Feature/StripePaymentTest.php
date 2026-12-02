@@ -11,11 +11,12 @@ use App\Models\StripeEvent;
 use App\Models\User;
 use App\Models\WalletTransaction;
 use App\Services\StripeCheckoutService;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 function signStripePayload(string $payload, string $secret): string

@@ -16,12 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        fake()->seed(1234);
+
         $this->call([
-            RoleAndPermissionSeeder::class,
+            RolesAndPermissionsSeeder::class,
+            UserSeeder::class,
             PackageSeeder::class,
-            DemoOrgAndAgentSeeder::class,
-            DemoCallTransactionSeeder::class,
-            DemoCampaignAndGatewaySeeder::class,
+            GatewaySettingSeeder::class,
+            OrganizationSeeder::class,
+            AgentSeeder::class,
+            PaymentSeeder::class,
+            CallTransactionSeeder::class,
+            CampaignSeeder::class,
         ]);
     }
 }

@@ -8,10 +8,11 @@ use App\Enums\AgentStatus;
 use App\Models\Agent;
 use App\Models\Organization;
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('super admin and support can create, update, filter, and delete agents', function (string $email) {

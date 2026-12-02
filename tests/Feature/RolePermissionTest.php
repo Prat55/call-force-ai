@@ -3,10 +3,11 @@
 declare(strict_types=1);
 
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('seeded staff accounts exist with expected roles', function () {
@@ -22,7 +23,7 @@ test('seeded staff accounts exist with expected roles', function () {
 test('super admin has every permission', function () {
     $superAdmin = User::where('email', 'superadmin@callforce.test')->firstOrFail();
 
-    foreach (RoleAndPermissionSeeder::PERMISSIONS as $permission) {
+    foreach (RolesAndPermissionsSeeder::PERMISSIONS as $permission) {
         expect($superAdmin->can($permission))->toBeTrue();
     }
 });

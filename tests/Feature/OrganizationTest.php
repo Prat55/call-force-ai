@@ -5,10 +5,11 @@ declare(strict_types=1);
 use App\Enums\OrgStatus;
 use App\Models\Organization;
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('super admin can create, update, view, export, bulk update, and delete organizations', function () {

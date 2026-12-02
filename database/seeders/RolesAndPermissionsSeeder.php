@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
-class RoleAndPermissionSeeder extends Seeder
+class RolesAndPermissionsSeeder extends Seeder
 {
     /**
      * All platform permissions defined in DESIGN.md §3.
@@ -72,41 +71,5 @@ class RoleAndPermissionSeeder extends Seeder
             'campaigns.view',
             'campaigns.manage',
         ]);
-
-        $this->seedStaffUsers();
-    }
-
-    protected function seedStaffUsers(): void
-    {
-        $accounts = [
-            [
-                'name' => 'Super Admin',
-                'email' => 'superadmin@callforce.test',
-                'role' => 'Super Admin',
-            ],
-            [
-                'name' => 'Finance Staff',
-                'email' => 'finance@callforce.test',
-                'role' => 'Finance',
-            ],
-            [
-                'name' => 'Support Staff',
-                'email' => 'support@callforce.test',
-                'role' => 'Support',
-            ],
-        ];
-
-        foreach ($accounts as $account) {
-            $user = User::query()->updateOrCreate(
-                ['email' => $account['email']],
-                [
-                    'name' => $account['name'],
-                    'password' => 'password',
-                    'email_verified_at' => now(),
-                ],
-            );
-
-            $user->syncRoles([$account['role']]);
-        }
     }
 }

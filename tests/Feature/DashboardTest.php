@@ -8,7 +8,8 @@ use App\Models\Agent;
 use App\Models\CallTransaction;
 use App\Models\Organization;
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 test('guests are redirected to the login page', function () {
     $response = $this->get(route('dashboard'));
@@ -16,7 +17,7 @@ test('guests are redirected to the login page', function () {
 });
 
 test('authenticated users without dashboard permission receive 403', function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 
     $user = User::factory()->create();
     $this->actingAs($user);
@@ -26,7 +27,7 @@ test('authenticated users without dashboard permission receive 403', function ()
 });
 
 test('dashboard returns accurate stat cards and monthly revenue vs cost series', function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
     $superAdmin = User::where('email', 'superadmin@callforce.test')->firstOrFail();
 
     $activeOrg = Organization::factory()->create(['status' => OrgStatus::Active]);

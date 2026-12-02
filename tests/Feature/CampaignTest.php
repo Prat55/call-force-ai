@@ -12,12 +12,13 @@ use App\Models\Organization;
 use App\Models\User;
 use App\Services\FakeDialer;
 use App\Services\WalletService;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('campaign upload validates e164, deduplicates, and blocks numbers in active org campaigns', function () {

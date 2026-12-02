@@ -6,10 +6,11 @@ use App\Models\Agent;
 use App\Models\CallTransaction;
 use App\Models\Organization;
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('finance totals calculate exact per-org revenue, cost, profit, and margin including a loss-making org', function () {

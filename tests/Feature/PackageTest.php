@@ -6,10 +6,11 @@ use App\Enums\PackageStatus;
 use App\Models\Package;
 use App\Models\Payment;
 use App\Models\User;
-use Database\Seeders\RoleAndPermissionSeeder;
+use Database\Seeders\RolesAndPermissionsSeeder;
+use Database\Seeders\UserSeeder;
 
 beforeEach(function () {
-    $this->seed(RoleAndPermissionSeeder::class);
+    $this->seed([RolesAndPermissionsSeeder::class, UserSeeder::class]);
 });
 
 test('super admin and finance can create, update, and delete packages and view purchase history', function (string $email) {
