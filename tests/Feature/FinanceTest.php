@@ -47,6 +47,8 @@ test('finance totals calculate exact per-org revenue, cost, profit, and margin i
             ->component('finance/index')
             ->has('ledger.data', 3)
             ->has('orgTotals.data', 2)
+            ->where('orgTotals.meta.total', 2)
+            ->has('orgTotals.links')
             ->where('orgTotals.data.0.organization_name', 'Profitable Co')
             ->where('orgTotals.data.0.revenue_cents', 3000)
             ->where('orgTotals.data.0.cost_cents', 1200)

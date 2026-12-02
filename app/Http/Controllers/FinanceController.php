@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Resources\CallTransactionResource;
+use App\Http\Resources\OrgFinanceTotalResource;
 use App\Models\Agent;
 use App\Models\Organization;
 use App\Services\FinanceReportService;
@@ -35,7 +36,7 @@ class FinanceController extends Controller
 
         return Inertia::render('finance/index', [
             'ledger' => CallTransactionResource::collection($ledger),
-            'orgTotals' => $orgTotals,
+            'orgTotals' => OrgFinanceTotalResource::collection($orgTotals),
             'filters' => $filters,
             'organizations' => Organization::query()->orderBy('name')->limit(200)->get(['id', 'name']),
             'agents' => Agent::query()->orderBy('name')->limit(200)->get(['id', 'name']),
