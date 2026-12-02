@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Organization\BulkOrganizationRequest;
 use App\Http\Requests\Organization\StoreOrganizationRequest;
 use App\Http\Requests\Organization\UpdateOrganizationRequest;
+use App\Http\Resources\AgentResource;
 use App\Http\Resources\OrganizationResource;
 use App\Http\Resources\WalletTransactionResource;
 use App\Models\Organization;
@@ -56,12 +57,18 @@ class OrganizationController extends Controller
     {
         $organization->load('wallet');
 
+        $agents = $organization->agents()
+            ->latest('id')
+            ->paginate(10, ['*'], 'agents_page')
+            ->withQueryString();
+
         $transactions = $organization->wallet
             ? $organization->wallet->transactions()->latest('id')->paginate(25)->withQueryString()
             : null;
 
         return Inertia::render('organizations/show', [
             'organization' => (new OrganizationResource($organization))->resolve(),
+            'agents' => AgentResource::collection($agents),
             'transactions' => $transactions
                 ? WalletTransactionResource::collection($transactions)
                 : ['data' => [], 'links' => [], 'meta' => ['total' => 0]],

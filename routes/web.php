@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AgentController;
 use App\Http\Controllers\OrganizationController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('update');
         Route::delete('/{organization}', [OrganizationController::class, 'destroy'])
             ->middleware('can:organizations.delete')
+            ->name('destroy');
+    });
+
+    Route::prefix('agents')->name('agents.')->group(function () {
+        Route::get('/', [AgentController::class, 'index'])
+            ->middleware('can:agents.view')
+            ->name('index');
+        Route::post('/', [AgentController::class, 'store'])
+            ->middleware('can:agents.manage')
+            ->name('store');
+        Route::put('/{agent}', [AgentController::class, 'update'])
+            ->middleware('can:agents.manage')
+            ->name('update');
+        Route::delete('/{agent}', [AgentController::class, 'destroy'])
+            ->middleware('can:agents.manage')
             ->name('destroy');
     });
 });

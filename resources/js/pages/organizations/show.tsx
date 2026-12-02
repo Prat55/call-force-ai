@@ -5,14 +5,15 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { index as organizationsIndex, show as showOrganization } from '@/routes/organizations';
-import type { Organization, PaginatedResponse, WalletTransaction } from '@/types/models';
+import type { Agent, Organization, PaginatedResponse, WalletTransaction } from '@/types/models';
 
 type Props = {
     organization: Organization;
+    agents: PaginatedResponse<Agent>;
     transactions: PaginatedResponse<WalletTransaction>;
 };
 
-export default function OrganizationShow({ organization, transactions }: Props) {
+export default function OrganizationShow({ organization, agents, transactions }: Props) {
     setLayoutProps({
         breadcrumbs: [
             {
@@ -115,6 +116,68 @@ export default function OrganizationShow({ organization, transactions }: Props) 
                         </CardContent>
                     </Card>
                 </div>
+
+                {/* Agents List */}
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Agents</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-0">
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left text-sm">
+                                <thead className="border-y bg-muted/40 text-xs uppercase text-muted-foreground">
+                                    <tr>
+                                        <th className="px-4 py-3">Name</th>
+                                        <th className="px-4 py-3">Phone</th>
+                                        <th className="px-4 py-3">Direction / Type</th>
+                                        <th className="px-4 py-3">Voice</th>
+                                        <th className="px-4 py-3">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y">
+                                    {agents.data.length === 0 ? (
+                                        <tr>
+                                            <td
+                                                colSpan={5}
+                                                className="px-4 py-8 text-center text-muted-foreground"
+                                            >
+                                                No agents assigned to this organization.
+                                            </td>
+                                        </tr>
+                                    ) : (
+                                        agents.data.map((agent) => (
+                                            <tr key={agent.id}>
+                                                <td className="px-4 py-3 font-medium">
+                                                    {agent.name}
+                                                </td>
+                                                <td className="px-4 py-3 font-mono text-xs">
+                                                    {agent.phone_number}
+                                                </td>
+                                                <td className="px-4 py-3">
+                                                    <span className="capitalize">{agent.direction}</span> ·{' '}
+                                                    <span className="uppercase">{agent.call_type}</span>
+                                                </td>
+                                                <td className="px-4 py-3 capitalize">{agent.voice}</td>
+                                                <td className="px-4 py-3">
+                                                    <Badge
+                                                        variant={
+                                                            agent.status === 'active'
+                                                                ? 'default'
+                                                                : 'secondary'
+                                                        }
+                                                    >
+                                                        {agent.status}
+                                                    </Badge>
+                                                </td>
+                                            </tr>
+                                        ))
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                        <Pagination meta={agents.meta} links={agents.links} />
+                    </CardContent>
+                </Card>
 
                 {/* Wallet Transactions */}
                 <Card>

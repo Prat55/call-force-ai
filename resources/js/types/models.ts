@@ -50,3 +50,26 @@ export type WalletTransaction = {
     reference_id: number;
     created_at: string | null;
 };
+
+export type OrganizationOption = {
+    id: number;
+    name: string;
+};
+
+export type Agent = {
+    id: number;
+    organization_id: number;
+    organization_name?: string;
+    name: string;
+    phone_number: string;
+    voice: string;
+    languages: string[];
+    direction: 'inbound' | 'outbound';
+    call_type: 'sip' | 'web';
+    status: 'active' | 'inactive';
+    transfer_enabled: boolean;
+    transfer_number: string | null;
+    transfer_conditions: string | null;
+    created_at: string | null;
+    updated_at: string | null;
+};
