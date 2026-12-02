@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Bot, Building2, LayoutGrid } from 'lucide-react';
+import { Bot, Building2, LayoutGrid, Package } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import {
@@ -14,6 +14,7 @@ import { usePermission } from '@/hooks/use-permission';
 import { dashboard } from '@/routes';
 import { index as agentsIndex } from '@/routes/agents';
 import { index as organizationsIndex } from '@/routes/organizations';
+import { index as packagesIndex } from '@/routes/packages';
 import type { NavItem } from '@/types';
 
 export function AppSidebar() {
@@ -44,6 +45,15 @@ export function AppSidebar() {
                       title: 'Agents',
                       href: agentsIndex(),
                       icon: Bot,
+                  },
+              ]
+            : []),
+        ...(can('packages.view')
+            ? [
+                  {
+                      title: 'Packages',
+                      href: packagesIndex(),
+                      icon: Package,
                   },
               ]
             : []),

@@ -73,3 +73,29 @@ export type Agent = {
     created_at: string | null;
     updated_at: string | null;
 };
+
+export type PackageItem = {
+    id: number;
+    name: string;
+    price_cents: number;
+    credits: number;
+    status: 'active' | 'inactive';
+    payments_count?: number;
+    created_at: string | null;
+    updated_at: string | null;
+};
+
+export type Payment = {
+    id: number;
+    organization_id: number;
+    organization_name?: string;
+    package_id: number;
+    package_name?: string;
+    stripe_session_id: string;
+    stripe_payment_intent_id: string | null;
+    amount_cents: number;
+    credits: number;
+    status: 'pending' | 'paid' | 'failed';
+    paid_at: string | null;
+    created_at: string | null;
+};

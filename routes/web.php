@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\AgentController;
 use App\Http\Controllers\OrganizationController;
+use App\Http\Controllers\PackageController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
@@ -49,6 +50,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('update');
         Route::delete('/{agent}', [AgentController::class, 'destroy'])
             ->middleware('can:agents.manage')
+            ->name('destroy');
+    });
+
+    Route::prefix('packages')->name('packages.')->group(function () {
+        Route::get('/', [PackageController::class, 'index'])
+            ->middleware('can:packages.view')
+            ->name('index');
+        Route::post('/', [PackageController::class, 'store'])
+            ->middleware('can:packages.manage')
+            ->name('store');
+        Route::put('/{package}', [PackageController::class, 'update'])
+            ->middleware('can:packages.manage')
+            ->name('update');
+        Route::delete('/{package}', [PackageController::class, 'destroy'])
+            ->middleware('can:packages.manage')
             ->name('destroy');
     });
 });
