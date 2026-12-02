@@ -1,6 +1,7 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import InputError from '@/components/input-error';
 import { Pagination } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
@@ -70,6 +71,7 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
     const [editingPkg, setEditingPkg] = useState<PackageItem | null>(null);
+    const [deletingPkg, setDeletingPkg] = useState<PackageItem | null>(null);
 
     const [filterState, setFilterState] = useState<Filters>({
         search: filters.search ?? '',
@@ -299,11 +301,7 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
                                                                     size="icon"
                                                                     title="Delete package"
                                                                     onClick={() =>
-                                                                        router.delete(
-                                                                            destroyPackage(pkg.id)
-                                                                                .url,
-                                                                            { preserveScroll: true },
-                                                                        )
+                                                                        setDeletingPkg(pkg)
                                                                     }
                                                                 >
                                                                     <Trash2 className="size-4 text-destructive" />
@@ -579,6 +577,24 @@ export default function PackagesIndex({ packages, purchases, filters }: Props) {
                     </SheetFooter>
                 </SheetContent>
             </Sheet>
+
+            <ConfirmDialog
+                open={deletingPkg !== null}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setDeletingPkg(null);
+                    }
+                }}
+                title="Delete package?"
+                description={`Are you sure you want to delete "${deletingPkg?.name ?? ''}"? Packages with existing payments cannot be deleted.`}
+                onConfirm={() => {
+                    if (deletingPkg) {
+                        router.delete(destroyPackage(deletingPkg.id).url, {
+                            preserveScroll: true,
+                        });
+                    }
+                }}
+            />
         </>
     );
 }

@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Download, Eye, Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { DateRangePicker } from '@/components/date-range-picker';
 import InputError from '@/components/input-error';
 import { Pagination } from '@/components/pagination';
@@ -71,6 +72,8 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
     const [editingOrg, setEditingOrg] = useState<Organization | null>(null);
+    const [deletingOrg, setDeletingOrg] = useState<Organization | null>(null);
+    const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
 
     const [filterState, setFilterState] = useState<Filters>({
         search: filters.search ?? '',
@@ -312,7 +315,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                                 <Button
                                     size="sm"
                                     variant="destructive"
-                                    onClick={() => handleBulk('delete')}
+                                    onClick={() => setConfirmBulkDelete(true)}
                                 >
                                     Delete
                                 </Button>
@@ -448,12 +451,7 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                                                             variant="ghost"
                                                             size="icon"
                                                             title="Delete organization"
-                                                            onClick={() =>
-                                                                router.delete(
-                                                                    destroyOrganization(org.id).url,
-                                                                    { preserveScroll: true },
-                                                                )
-                                                            }
+                                                            onClick={() => setDeletingOrg(org)}
                                                         >
                                                             <Trash2 className="size-4 text-destructive" />
                                                         </Button>
@@ -795,6 +793,33 @@ export default function OrganizationsIndex({ organizations, filters }: Props) {
                     </SheetFooter>
                 </SheetContent>
             </Sheet>
+
+            <ConfirmDialog
+                open={deletingOrg !== null}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setDeletingOrg(null);
+                    }
+                }}
+                title="Delete organization?"
+                description={`This will soft-delete "${deletingOrg?.name ?? ''}". Existing call records remain preserved.`}
+                onConfirm={() => {
+                    if (deletingOrg) {
+                        router.delete(destroyOrganization(deletingOrg.id).url, {
+                            preserveScroll: true,
+                        });
+                    }
+                }}
+            />
+
+            <ConfirmDialog
+                open={confirmBulkDelete}
+                onOpenChange={setConfirmBulkDelete}
+                title={`Delete ${selectedIds.length} organization(s)?`}
+                description="Selected organizations will be soft-deleted. This action can only be reversed by a database administrator."
+                confirmLabel="Delete Selected"
+                onConfirm={() => handleBulk('delete')}
+            />
         </>
     );
 }

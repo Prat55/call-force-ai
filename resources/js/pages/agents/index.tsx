@@ -1,6 +1,7 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import InputError from '@/components/input-error';
 import { OrganizationCombobox } from '@/components/organization-combobox';
 import { Pagination } from '@/components/pagination';
@@ -67,6 +68,7 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [filterDrawerOpen, setFilterDrawerOpen] = useState(false);
     const [editingAgent, setEditingAgent] = useState<Agent | null>(null);
+    const [deletingAgent, setDeletingAgent] = useState<Agent | null>(null);
 
     const [filterState, setFilterState] = useState<Filters>({
         search: filters.search ?? '',
@@ -315,12 +317,7 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                                                             variant="ghost"
                                                             size="icon"
                                                             title="Delete agent"
-                                                            onClick={() =>
-                                                                router.delete(
-                                                                    destroyAgent(agent.id).url,
-                                                                    { preserveScroll: true },
-                                                                )
-                                                            }
+                                                            onClick={() => setDeletingAgent(agent)}
                                                         >
                                                             <Trash2 className="size-4 text-destructive" />
                                                         </Button>
@@ -705,6 +702,24 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                     </SheetFooter>
                 </SheetContent>
             </Sheet>
+
+            <ConfirmDialog
+                open={deletingAgent !== null}
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setDeletingAgent(null);
+                    }
+                }}
+                title="Delete agent?"
+                description={`Are you sure you want to delete "${deletingAgent?.name ?? ''}" (${deletingAgent?.phone_number ?? ''})?`}
+                onConfirm={() => {
+                    if (deletingAgent) {
+                        router.delete(destroyAgent(deletingAgent.id).url, {
+                            preserveScroll: true,
+                        });
+                    }
+                }}
+            />
         </>
     );
 }

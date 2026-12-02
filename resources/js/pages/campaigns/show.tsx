@@ -1,6 +1,7 @@
 import { Head, Link, router, setLayoutProps } from '@inertiajs/react';
 import { ArrowLeft, Download, Pause, Play, Square } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Pagination } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -57,6 +58,7 @@ export default function CampaignShow({
 
     const [liveStatus, setLiveStatus] = useState<CampaignStatus>(campaign.status);
     const [counts, setCounts] = useState<Record<string, number>>(initialCounts);
+    const [confirmStop, setConfirmStop] = useState(false);
 
     setLayoutProps({
         breadcrumbs: [
@@ -177,13 +179,7 @@ export default function CampaignShow({
                                 liveStatus === 'queued') && (
                                 <Button
                                     variant="destructive"
-                                    onClick={() =>
-                                        router.post(
-                                            stopCampaign(campaign.id).url,
-                                            {},
-                                            { preserveScroll: true },
-                                        )
-                                    }
+                                    onClick={() => setConfirmStop(true)}
                                 >
                                     <Square className="mr-2 size-4" />
                                     Stop
@@ -344,6 +340,17 @@ export default function CampaignShow({
                     </CardContent>
                 </Card>
             </div>
+
+            <ConfirmDialog
+                open={confirmStop}
+                onOpenChange={setConfirmStop}
+                title="Stop campaign?"
+                description="Stopping this campaign will permanently cancel all remaining pending contacts. This cannot be undone."
+                confirmLabel="Stop Campaign"
+                onConfirm={() =>
+                    router.post(stopCampaign(campaign.id).url, {}, { preserveScroll: true })
+                }
+            />
         </>
     );
 }

@@ -15,6 +15,7 @@ export default defineConfig({
             'recharts',
             'react-day-picker',
             'date-fns',
+            '@radix-ui/react-alert-dialog',
             '@radix-ui/react-popover',
             '@radix-ui/react-tooltip',
             'sonner',
