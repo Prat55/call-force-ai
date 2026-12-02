@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Bot, Building2, CreditCard, LayoutGrid, Package } from 'lucide-react';
+import { Bot, Building2, CreditCard, DollarSign, LayoutGrid, Package } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import {
@@ -13,6 +13,7 @@ import {
 import { usePermission } from '@/hooks/use-permission';
 import { dashboard } from '@/routes';
 import { index as agentsIndex } from '@/routes/agents';
+import { index as financeIndex } from '@/routes/finance';
 import { index as organizationsIndex } from '@/routes/organizations';
 import { index as packagesIndex } from '@/routes/packages';
 import { index as paymentsIndex } from '@/routes/payments';
@@ -64,6 +65,15 @@ export function AppSidebar() {
                       title: 'Payments',
                       href: paymentsIndex(),
                       icon: CreditCard,
+                  },
+              ]
+            : []),
+        ...(can('finance.view')
+            ? [
+                  {
+                      title: 'Finance',
+                      href: financeIndex(),
+                      icon: DollarSign,
                   },
               ]
             : []),

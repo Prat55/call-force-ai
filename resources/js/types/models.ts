@@ -99,3 +99,28 @@ export type Payment = {
     paid_at: string | null;
     created_at: string | null;
 };
+
+export type CallTransaction = {
+    id: number;
+    organization_id: number;
+    organization_name?: string;
+    agent_id: number;
+    agent_name?: string;
+    campaign_id: number | null;
+    duration_seconds: number;
+    cost_cents: number;
+    revenue_cents: number;
+    profit_cents: number;
+    called_at: string;
+};
+
+export type OrgFinanceTotal = {
+    organization_id: number;
+    organization_name: string;
+    calls_count: number;
+    total_duration_seconds: number;
+    revenue_cents: number;
+    cost_cents: number;
+    profit_cents: number;
+    margin_percent: number;
+};

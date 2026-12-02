@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\AgentController;
+use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\OrganizationController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PaymentController;
@@ -88,6 +89,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/gateway', [PaymentController::class, 'updateGateway'])
             ->middleware('can:gateway.manage')
             ->name('gateway.update');
+    });
+
+    Route::prefix('finance')->name('finance.')->group(function () {
+        Route::get('/', [FinanceController::class, 'index'])
+            ->middleware('can:finance.view')
+            ->name('index');
+        Route::get('/export', [FinanceController::class, 'export'])
+            ->middleware('can:finance.export')
+            ->name('export');
     });
 });
 
