@@ -2,6 +2,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { Pencil, Plus, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import InputError from '@/components/input-error';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { Pagination } from '@/components/pagination';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -350,21 +351,12 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                     <form onSubmit={handleSubmit} className="mt-6 space-y-4 px-4">
                         <div className="space-y-1.5">
                             <Label>Organization</Label>
-                            <Select
+                            <OrganizationCombobox
+                                organizations={organizations}
                                 value={form.data.organization_id}
-                                onValueChange={(value) => form.setData('organization_id', value)}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select organization" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {organizations.map((org) => (
-                                        <SelectItem key={org.id} value={String(org.id)}>
-                                            {org.name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                                onChange={(value) => form.setData('organization_id', value)}
+                                placeholder="Select organization"
+                            />
                             <InputError message={form.errors.organization_id} />
                         </div>
 
@@ -571,27 +563,18 @@ export default function AgentsIndex({ agents, organizations, filters }: Props) {
                     <div className="mt-6 space-y-4 px-4">
                         <div className="space-y-1.5">
                             <Label>Organization</Label>
-                            <Select
-                                value={filterState.organization_id || 'all'}
-                                onValueChange={(value) =>
+                            <OrganizationCombobox
+                                organizations={organizations}
+                                value={filterState.organization_id ?? ''}
+                                onChange={(value) =>
                                     setFilterState({
                                         ...filterState,
-                                        organization_id: value === 'all' ? '' : value,
+                                        organization_id: value,
                                     })
                                 }
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="All organizations" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">All organizations</SelectItem>
-                                    {organizations.map((org) => (
-                                        <SelectItem key={org.id} value={String(org.id)}>
-                                            {org.name}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
+                                allowAll
+                                allLabel="All organizations"
+                            />
                         </div>
 
                         <div className="space-y-1.5">
