@@ -177,10 +177,12 @@ function ChartTooltipContent({
                             {item.value !== undefined && (
                                 <span className="font-mono font-medium tabular-nums text-foreground">
                                     {typeof item.value === 'number'
-                                        ? `$${item.value.toLocaleString('en-US', {
-                                              minimumFractionDigits: 2,
-                                              maximumFractionDigits: 2,
-                                          })}`
+                                        ? key.includes('dollars')
+                                            ? `$${item.value.toLocaleString('en-US', {
+                                                  minimumFractionDigits: 2,
+                                                  maximumFractionDigits: 2,
+                                              })}`
+                                            : item.value.toLocaleString('en-US')
                                         : item.value}
                                 </span>
                             )}
