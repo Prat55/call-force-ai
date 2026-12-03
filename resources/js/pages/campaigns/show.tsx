@@ -1,8 +1,9 @@
-import { Head, Link, router, setLayoutProps } from '@inertiajs/react';
-import { ArrowLeft, Download, Pause, Play, Square } from 'lucide-react';
+import { Head, Link, router, setLayoutProps, usePage } from '@inertiajs/react';
+import { AlertCircle, ArrowLeft, Download, Pause, Play, Square } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Pagination } from '@/components/pagination';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +56,7 @@ export default function CampaignShow({
 }: Props) {
     const { can } = usePermission();
     const canManage = can('campaigns.manage');
+    const { errors } = usePage<{ errors: Record<string, string> }>().props;
 
     const [liveStatus, setLiveStatus] = useState<CampaignStatus>(campaign.status);
     const [counts, setCounts] = useState<Record<string, number>>(initialCounts);
@@ -194,6 +196,16 @@ export default function CampaignShow({
                         </Button>
                     </div>
                 </div>
+
+                {errors.campaign && (
+                    <Alert variant="destructive" className="border-destructive/50 bg-destructive/10 text-destructive">
+                        <AlertCircle className="size-4" />
+                        <AlertTitle>Cannot update campaign</AlertTitle>
+                        <AlertDescription className="text-destructive/90">
+                            {errors.campaign}
+                        </AlertDescription>
+                    </Alert>
+                )}
 
                 {importSummary && (
                     <Card>
