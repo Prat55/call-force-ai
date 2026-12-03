@@ -125,7 +125,7 @@ class DashboardService
         $contactOutcomes = [];
         foreach ($outcomeRows as $row) {
             $contactOutcomes[] = [
-                'status' => (string) $row->getAttribute('status'),
+                'status' => $row->status->value,
                 'count' => (int) $row->getAttribute('total'),
             ];
         }
